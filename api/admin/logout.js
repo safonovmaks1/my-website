@@ -14,6 +14,7 @@ export default async function handler(req, res) {
     clearSessionCookie(res);
     return sendJson(res, 200, { authenticated: false });
   } catch (error) {
+    clearSessionCookie(res);
     return sendJson(res, error.statusCode || 500, { error: error.message });
   }
 }

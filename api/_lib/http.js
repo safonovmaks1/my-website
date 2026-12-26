@@ -16,6 +16,13 @@ export function methodNotAllowed(res, allowed) {
 }
 
 export async function readJson(req, maxBytes = 32_768) {
+  const contentType = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    const error = new Error("Content-Type must be application/json");
+    error.statusCode = 415;
+    throw error;
+  }
+
   const chunks = [];
   let size = 0;
 

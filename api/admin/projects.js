@@ -120,6 +120,9 @@ export default async function handler(req, res) {
 
     return methodNotAllowed(res, ["GET", "POST", "PUT", "DELETE"]);
   } catch (error) {
+    if (error.code === "23505") {
+      return sendJson(res, 409, { error: "A project with this slug already exists" });
+    }
     console.error("Admin projects API failed:", error.message);
     return sendJson(res, error.statusCode || 500, {
       error: error.statusCode ? error.message : "Unable to process project request",

@@ -53,8 +53,8 @@ export function assertSameOrigin(req) {
 export function getClientAddress(req) {
   // Vercel supplies x-forwarded-for. Use only the first address and hash it
   // before it is passed to the rate limiter; never log the raw address.
-  return String(req.headers["x-forwarded-for"] || "unknown")
-    .split(",")[0]
+  return String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "unknown")
+    .split(",").at(-1)
     .trim()
     .slice(0, 64);
 }

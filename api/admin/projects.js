@@ -56,14 +56,20 @@ export default async function handler(req, res) {
       }
       const p = parsed.data;
       const rows = await sql`
-        INSERT INTO projects
-          (slug, name, subtitle, description, tags, category, url, visual_theme, featured, published, sort_order)
-        VALUES
-          (${p.slug}, ${p.name}, ${p.subtitle}, ${p.description}, ${p.tags}, ${p.category},
-           ${p.url}, ${p.visual_theme}, ${p.featured}, ${p.published}, ${p.sort_order})
-        RETURNING *
+        WITH created AS (
+          INSERT INTO projects
+            (slug, name, subtitle, description, tags, category, url, visual_theme, featured, published, sort_order)
+          VALUES
+            (${p.slug}, ${p.name}, ${p.subtitle}, ${p.description}, ${p.tags}, ${p.category},
+             ${p.url}, ${p.visual_theme}, ${p.featured}, ${p.published}, ${p.sort_order})
+          RETURNING *
+        ),
+        logged AS (
+          INSERT INTO admin_audit_log (event_type, project_id)
+          SELECT 'project.created', id FROM created
+        )
+        SELECT * FROM created
       `;
-      await sql`INSERT INTO admin_audit_log (event_type, project_id) VALUES ('project.created', ${rows[0].id})`;
       return sendJson(res, 201, { project: rows[0] });
     }
 
@@ -76,25 +82,39 @@ export default async function handler(req, res) {
       }
       const p = parsed.data;
       const rows = await sql`
-        UPDATE projects SET
-          slug = ${p.slug}, name = ${p.name}, subtitle = ${p.subtitle},
-          description = ${p.description}, tags = ${p.tags}, category = ${p.category},
-          url = ${p.url}, visual_theme = ${p.visual_theme}, featured = ${p.featured},
-          published = ${p.published}, sort_order = ${p.sort_order}, updated_at = NOW()
-        WHERE id = ${id}
-        RETURNING *
+        WITH updated AS (
+          UPDATE projects SET
+            slug = ${p.slug}, name = ${p.name}, subtitle = ${p.subtitle},
+            description = ${p.description}, tags = ${p.tags}, category = ${p.category},
+            url = ${p.url}, visual_theme = ${p.visual_theme}, featured = ${p.featured},
+            published = ${p.published}, sort_order = ${p.sort_order}, updated_at = NOW()
+          WHERE id = ${id}
+          RETURNING *
+        ),
+        logged AS (
+          INSERT INTO admin_audit_log (event_type, project_id)
+          SELECT 'project.updated', id FROM updated
+        )
+        SELECT * FROM updated
       `;
       if (!rows.length) return sendJson(res, 404, { error: "Project not found" });
-      await sql`INSERT INTO admin_audit_log (event_type, project_id) VALUES ('project.updated', ${id})`;
       return sendJson(res, 200, { project: rows[0] });
     }
 
     if (req.method === "DELETE") {
       const id = typeof req.query.id === "string" ? req.query.id : "";
       if (!/^[0-9a-f-]{36}$/i.test(id)) return sendJson(res, 400, { error: "Invalid project id" });
-      const rows = await sql`DELETE FROM projects WHERE id = ${id} RETURNING id`;
+      const rows = await sql`
+        WITH deleted AS (
+          DELETE FROM projects WHERE id = ${id} RETURNING id
+        ),
+        logged AS (
+          INSERT INTO admin_audit_log (event_type, project_id)
+          SELECT 'project.deleted', id FROM deleted
+        )
+        SELECT id FROM deleted
+      `;
       if (!rows.length) return sendJson(res, 404, { error: "Project not found" });
-      await sql`INSERT INTO admin_audit_log (event_type, project_id) VALUES ('project.deleted', ${id})`;
       return sendJson(res, 200, { deleted: true });
     }
 

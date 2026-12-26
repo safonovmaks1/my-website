@@ -1,10 +1,11 @@
-import { createSessionToken, setSessionCookie, verifyLogin } from "../_lib/admin-auth.js";
+import { createSessionToken, requireSameOrigin, setSessionCookie, verifyLogin } from "../_lib/admin-auth.js";
 import { methodNotAllowed, readJson, sendJson } from "../_lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return methodNotAllowed(res, ["POST"]);
 
   try {
+    requireSameOrigin(req);
     const body = await readJson(req, 4_096);
     const username = typeof body.username === "string" ? body.username : "";
     const password = typeof body.password === "string" ? body.password : "";

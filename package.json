@@ -4,14 +4,17 @@
   "version": "2.0.0",
   "description": "Portfolio website with a protected server-side admin API",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vercel dev",
     "build:css": "sass styles/main.scss:assets/css/main.css --style=compressed --no-source-map",
     "watch:css": "sass --watch styles/main.scss:assets/css/main.css",
     "check:css": "sass --no-source-map --quiet-deps styles/main.scss /tmp/my-website.css",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "vercel-build": "npm run build:css"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

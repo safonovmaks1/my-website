@@ -31,3 +31,14 @@ CREATE TABLE IF NOT EXISTS admin_audit_log (
 
 CREATE INDEX IF NOT EXISTS admin_audit_log_created_at_idx
   ON admin_audit_log (created_at DESC);
+
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  token_hash TEXT PRIMARY KEY,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  revoked_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS admin_sessions_expiry_idx
+  ON admin_sessions (expires_at)
+  WHERE revoked_at IS NULL;

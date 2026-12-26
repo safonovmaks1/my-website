@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Build SCSS
+        run: npm run build:css
       - name: Run tests
         run: npm test
       - name: Validate SCSS

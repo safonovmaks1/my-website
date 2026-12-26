@@ -16,8 +16,8 @@ The site remains a multi-page, framework-free frontend: semantic HTML, SCSS comp
 
 - Username is compared in constant time.
 - Password is verified against a bcrypt hash (cost factor 12 or higher).
-- Session is an HS256 JWT in a Secure, HttpOnly, SameSite=Strict, host-only cookie.
-- Session lifetime is eight hours.
+- Session is a cryptographically random opaque token in a Secure, HttpOnly, SameSite=Strict, host-only cookie. Only its SHA-256 hash is stored in Postgres.
+- Session lifetime is eight hours; logout revokes the database session immediately.
 - Mutating requests require an exact `Origin` match with `SITE_ORIGIN`.
 - Login is limited to five attempts per 15-minute sliding window per client address hash.
 - Admin endpoints fail closed when required secrets or services are unavailable.

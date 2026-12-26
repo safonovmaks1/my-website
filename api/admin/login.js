@@ -1,4 +1,4 @@
-import { createSessionToken, requireSameOrigin, setSessionCookie, verifyLogin } from "../_lib/admin-auth.js";
+import { createAdminSession, requireSameOrigin, setSessionCookie, verifyLogin } from "../_lib/admin-auth.js";
 import { methodNotAllowed, readJson, sendJson } from "../_lib/http.js";
 
 export default async function handler(req, res) {
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
       return sendJson(res, 401, { error: "Invalid username or password" });
     }
 
-    const token = await createSessionToken();
+    const token = await createAdminSession();
     setSessionCookie(res, token);
     return sendJson(res, 200, { authenticated: true });
   } catch (error) {

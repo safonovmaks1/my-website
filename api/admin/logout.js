@@ -1,4 +1,4 @@
-import { clearSessionCookie, requireAdmin, requireSameOrigin } from "../_lib/admin-auth.js";
+import { clearSessionCookie, requireAdmin, requireSameOrigin, revokeAdminSession } from "../_lib/admin-auth.js";
 import { methodNotAllowed, sendJson } from "../_lib/http.js";
 
 export default async function handler(req, res) {
@@ -10,6 +10,7 @@ export default async function handler(req, res) {
       clearSessionCookie(res);
       return sendJson(res, 401, { authenticated: false });
     }
+    await revokeAdminSession(req);
     clearSessionCookie(res);
     return sendJson(res, 200, { authenticated: false });
   } catch (error) {

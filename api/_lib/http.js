@@ -23,6 +23,37 @@ export async function readJson(req, maxBytes = 32_768) {
     throw error;
   }
 
+  if (req.body !== undefined) {
+    const parsedBody = req.body;
+    const serialized = typeof parsedBody === "string"
+      ? parsedBody
+      : JSON.stringify(parsedBody);
+    if (Buffer.byteLength(serialized || "", "utf8") > maxBytes) {
+      const error = new Error("Request body too large");
+      error.statusCode = 413;
+      throw error;
+    }
+    if (typeof parsedBody === "string") {
+      try { return JSON.parse(parsedBody); }
+      catch {
+        const error = new Error("Invalid JSON body");
+        error.statusCode = 400;
+        throw error;
+      }
+    }
+    if (parsedBody && typeof parsedBody === "object" && !Buffer.isBuffer(parsedBody)) {
+      return parsedBody;
+    }
+    if (Buffer.isBuffer(parsedBody)) {
+      try { return JSON.parse(parsedBody.toString("utf8")); }
+      catch {
+        const error = new Error("Invalid JSON body");
+        error.statusCode = 400;
+        throw error;
+      }
+    }
+  }
+
   const chunks = [];
   let size = 0;
 

@@ -1,0 +1,60 @@
+const JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store, max-age=0",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "same-origin",
+};
+
+export function sendJson(res, status, payload, extraHeaders = {}) {
+  res.writeHead(status, { ...JSON_HEADERS, ...extraHeaders });
+  res.end(JSON.stringify(payload));
+}
+
+export function methodNotAllowed(res, allowed) {
+  res.setHeader("Allow", allowed.join(", "));
+  sendJson(res, 405, { error: "Method not allowed" });
+}
+
+export async function readJson(req, maxBytes = 32_768) {
+  const chunks = [];
+  let size = 0;
+
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      const error = new Error("Request body too large");
+      error.statusCode = 413;
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+
+  if (size === 0) return {};
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    const error = new Error("Invalid JSON body");
+    error.statusCode = 400;
+    throw error;
+  }
+}
+
+export function assertSameOrigin(req) {
+  const expected = process.env.SITE_ORIGIN;
+  const origin = req.headers.origin;
+
+  if (!expected || !origin || origin !== expected) {
+    const error = new Error("Request origin is not allowed");
+    error.statusCode = 403;
+    throw error;
+  }
+}
+
+export function getClientAddress(req) {
+  // Vercel supplies x-forwarded-for. Use only the first address and hash it
+  // before it is passed to the rate limiter; never log the raw address.
+  return String(req.headers["x-forwarded-for"] || "unknown")
+    .split(",")[0]
+    .trim()
+    .slice(0, 64);
+}

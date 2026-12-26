@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050d0e">
+  <title>Управление портфолио — Maks Safonov</title>
+  <meta name="description" content="Защищённая панель управления портфолио Maks Safonov.">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+  <script type="module" src="../scripts/pages/admin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="header">
+    <nav class="navbar" aria-label="Основная навигация">
+      <a class="logo" href="../index.html" aria-label="Maks Safonov — главная">MS<span>.</span></a>
+      <div class="navigation">
+        <a class="link" href="../index.html#works">Портфолио</a>
+        <a class="link" href="../index.html#about">Обо мне</a>
+        <a class="link" href="../index.html#contact">Контакты</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему"><i id="themeIcon" class="ri-moon-line" aria-hidden="true"></i></button>
+        <a class="btn btn-secondary" href="../index.html">На сайт</a>
+      </div>
+    </nav>
+  </header>
+  <main class="content" id="main-content">
+    <section class="container" aria-labelledby="admin-title">
+      <div class="page-head">
+        <span class="page-eyebrow">Управление контентом</span>
+        <h1 id="admin-title">Портфолио <span>Admin</span></h1>
+        <p class="muted">Изменения сохраняются на сервере. Доступ требует действующей сессии администратора.</p>
+      </div>
+      <section class="login-wrap" id="loginPanel" aria-labelledby="login-title">
+        <div class="login-card">
+          <h2 class="login-title" id="login-title">Вход в панель</h2>
+          <form class="login-form" id="loginForm">
+            <div class="form-group"><label class="label" for="username">Логин</label><input class="input" id="username" name="username" autocomplete="username" required></div>
+            <div class="form-group"><label class="label" for="password">Пароль</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+            <p class="login-error" id="loginError" role="alert" aria-live="assertive"></p>
+            <button class="btn-submit" type="submit">Войти</button>
+          </form>
+        </div>
+      </section>
+      <section id="adminPanel" hidden aria-labelledby="projects-title">
+        <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+          <h2 id="projects-title">Проекты</h2><button class="btn btn-secondary" id="logoutBtn" type="button">Выйти</button>
+        </div>
+        <div class="admin-columns">
+          <form class="admin-form" id="projectForm">
+            <h3 id="formTitle">Новый проект</h3>
+            <input type="hidden" id="projectId">
+            <div class="form-group"><label class="label" for="name">Название *</label><input class="input" id="name" maxlength="160" required></div>
+            <div class="form-group"><label class="label" for="subtitle">Короткое описание</label><input class="input" id="subtitle" maxlength="240"></div>
+            <div class="form-group"><label class="label" for="description">Описание</label><textarea class="textarea" id="description" rows="5" maxlength="5000"></textarea></div>
+            <div class="form-group"><label class="label" for="tags">Теги (через запятую)</label><input class="input" id="tags" maxlength="500"></div>
+            <div class="form-group"><label class="label" for="category">Категория</label><select class="input" id="category"><option value="frontend">Frontend</option><option value="live">Live Production</option></select></div>
+            <div class="form-group"><label class="label" for="url">Ссылка</label><input class="input" id="url" type="url" inputmode="url"></div>
+            <div class="form-group"><label class="label" for="visualTheme">Визуальная тема</label><select class="input" id="visualTheme"><option>pb-1</option><option>pb-2</option><option>pb-3</option><option>pb-4</option><option>pb-5</option><option>pb-6</option></select></div>
+            <p id="formError" class="login-error" role="alert" aria-live="polite"></p>
+            <div class="hero-buttons"><button class="btn-submit" type="submit" id="saveBtn">Сохранить</button><button class="btn btn-secondary" type="button" id="resetBtn">Сбросить</button></div>
+          </form>
+          <div id="projectList" aria-live="polite"></div>
+        </div>
+      </section>
+      <p id="statusMessage" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><a class="logo" href="../index.html">MS<span>.</span></a><p>© <span id="year"></span> Maks Safonov</p></div></footer>
+</body>
+</html>

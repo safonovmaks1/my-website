@@ -26,6 +26,8 @@ jobs:
         run: npm install --no-audit --no-fund --legacy-peer-deps
       - name: Build SCSS
         run: npm run build:css
+      - name: Check JavaScript syntax
+        run: npm run check:js
       - name: Run tests
         run: npm test
       - name: Validate SCSS

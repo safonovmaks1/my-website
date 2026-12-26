@@ -14,7 +14,8 @@
     "check:css": "sass --no-source-map --quiet-deps styles/main.scss /tmp/my-website.css",
     "test": "vitest run",
     "test:watch": "vitest",
-    "vercel-build": "npm run build:css"
+    "vercel-build": "npm run build:css",
+    "check:js": "node --check scripts/main.js && find api -name '*.js' -print0 | xargs -0 -n1 node --check"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

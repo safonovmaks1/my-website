@@ -3,7 +3,7 @@ import { getDb } from "../_lib/db.js";
 import { requireAdmin, requireSameOrigin } from "../_lib/admin-auth.js";
 import { methodNotAllowed, readJson, sendJson } from "../_lib/http.js";
 
-const projectSchema = z.object({
+export const projectSchema = z.object({
   slug: z.string().trim().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: z.string().trim().min(1).max(120),
   subtitle: z.string().trim().max(240).default(""),

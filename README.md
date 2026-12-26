@@ -11,7 +11,7 @@ Framework-free portfolio website using HTML, SCSS and native JavaScript, with a 
 
 ## Status
 
-The secure admin API foundation is being introduced. The legacy `index.html` is preserved during migration and still contains the old client-side admin prototype. Do not treat that prototype as secure.
+The secure admin API foundation and browser integration are implemented on the feature branch. The old single-page navigation is still being split into independent HTML pages. The original password remains exposed in the public Git history and must be rotated; never reuse it.
 
 See [architecture](docs/ARCHITECTURE.md) and [security model](docs/SECURITY.md).
 

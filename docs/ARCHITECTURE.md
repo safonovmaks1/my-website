@@ -33,13 +33,13 @@ The intended deployment target is Vercel because it supports the static frontend
 
 ## Security prerequisites before enabling Admin
 
-1. Remove the hard-coded credentials from the current legacy page and rotate the exposed password. It must be considered compromised.
+1. Rotate the previously exposed password immediately. The old value remains in the public main branch history and must never be reused.
 2. Provision Neon Postgres and apply `db/schema.sql`.
 3. Provision Upstash Redis.
 4. Configure all values from `.env.example` in Vercel.
 5. Deploy a Preview build and verify login throttling, cookie flags, CSRF rejection, CRUD authorization, and public filtering.
-6. Only then switch the public UI to the new admin API.
+6. Keep the new admin API unavailable until all services and environment variables are configured and Preview security checks pass.
 
 ## Current migration boundary
 
-The existing `index.html` is intentionally preserved during the first backend foundation commit. It still contains the legacy client-side admin prototype and must not be considered secure or production-ready until the frontend migration is complete.
+The existing design and content are preserved. CSS and JavaScript have been extracted from `index.html` into `styles/_legacy.scss` and `scripts/main.js`; the browser now uses the server API for authentication and project CRUD. The old single-document SPA navigation remains and will be split into independent HTML pages in the next stage. The API is not deployable until Neon, Upstash, and Vercel environment variables are configured.

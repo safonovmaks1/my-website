@@ -1,3 +1,6 @@
+import { initTheme } from "../modules/theme.js";
+import { setCurrentYear } from "../modules/navigation.js";
+
 const $ = (selector) => document.querySelector(selector);
 const api = async (path, options = {}) => {
   const response = await fetch(path, {
@@ -139,17 +142,6 @@ $("#logoutBtn").addEventListener("click", async () => {
   finally { adminPanel.hidden = true; loginPanel.hidden = false; announce("Сессия завершена."); }
 });
 
-const themeButton = $("#themeBtn");
-const themeIcon = $("#themeIcon");
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  themeIcon.className = theme === "dark" ? "ri-moon-line" : "ri-sun-line";
-}
-let theme = localStorage.getItem("ms_theme");
-setTheme(theme === "light" || theme === "dark" ? theme : "dark");
-themeButton.addEventListener("click", () => {
-  theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(theme); localStorage.setItem("ms_theme", theme);
-});
-$("#year").textContent = String(new Date().getFullYear());
+initTheme();
+setCurrentYear();
 restoreSession().catch((error) => announce(error.message));

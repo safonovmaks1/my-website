@@ -1,18 +1,13 @@
+import { initTheme } from "../modules/theme.js";
+import { initScrollNavigation, setCurrentYear } from "../modules/navigation.js";
+
 const grid = document.querySelector("#portfolioGrid");
 const filterBar = document.querySelector("#filterBar");
 const count = document.querySelector("#resultCount");
 const errorMessage = document.querySelector("#loadError");
-const themeButton = document.querySelector("#themeBtn");
-const themeIcon = document.querySelector("#themeIcon");
 
 const allowedThemes = new Set(["pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-6"]);
 const state = { projects: [], filter: "all" };
-
-function setTheme(theme) {
-  const safeTheme = theme === "light" ? "light" : "dark";
-  document.documentElement.dataset.theme = safeTheme;
-  themeIcon.className = safeTheme === "dark" ? "ri-moon-line" : "ri-sun-line";
-}
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -102,20 +97,7 @@ filterBar.addEventListener("click", (event) => {
   renderProjects();
 });
 
-const storedTheme = (() => {
-  try { return localStorage.getItem("ms_theme"); } catch { return null; }
-})();
-setTheme(storedTheme || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
-themeButton.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(next);
-  try { localStorage.setItem("ms_theme", next); } catch {}
-});
-
-const nav = document.querySelector("#mainNav");
-const updateNav = () => nav.classList.toggle("scrolled", window.scrollY > 40);
-window.addEventListener("scroll", updateNav, { passive: true });
-updateNav();
-document.querySelector("#year").textContent = String(new Date().getFullYear());
-
+initTheme();
+initScrollNavigation();
+setCurrentYear();
 loadProjects();

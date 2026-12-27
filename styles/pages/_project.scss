@@ -1,0 +1,35 @@
+[hidden] {
+  display: none !important;
+}
+
+.project-details {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+.project-description {
+  max-width: 760px;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.project-description p + p {
+  margin-top: 1.25rem;
+}
+
+.project-error {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .project-details {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+}

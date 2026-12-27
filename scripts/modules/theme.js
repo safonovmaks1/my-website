@@ -10,7 +10,7 @@ function readStoredTheme() {
 }
 
 function preferredTheme() {
-  return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return window.matchMedia?.("(prefers-color-scheme: light)")?.matches ? "light" : "dark";
 }
 
 export function initTheme() {

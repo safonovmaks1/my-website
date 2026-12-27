@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050d0e">
+  <title>Портфолио — Maks Safonov | Frontend & Live Production</title>
+  <meta name="description" content="Проекты Maks Safonov: frontend-разработка, веб-интерфейсы и playback-системы для живых выступлений.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Портфолио — Maks Safonov">
+  <meta property="og:description" content="Frontend-проекты и live-постановки. Разработка интерфейсов и систем для сцены.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="module" src="../scripts/pages/portfolio.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="header">
+    <nav class="navbar" id="mainNav" aria-label="Основная навигация">
+      <div class="container navbar-inner">
+        <a href="../index.html" class="logo">Maks Safonov</a>
+        <ul class="menu">
+          <li><a href="../index.html#services">Услуги</a></li>
+          <li><a href="./portfolio.html" aria-current="page" class="active">Работы</a></li>
+          <li><a href="../index.html#about">Обо мне</a></li>
+          <li><a href="../index.html#stack">Стек</a></li>
+          <li><a href="../index.html#contact">Контакт</a></li>
+        </ul>
+        <div class="navbar-right">
+          <button class="btn-theme" id="themeBtn" type="button" aria-label="Переключить тему">
+            <i class="ri-moon-line" id="themeIcon" aria-hidden="true"></i>
+          </button>
+          <a class="btn btn-secondary" href="../index.html">Главная</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="content" id="main-content">
+    <section class="container" aria-labelledby="portfolio-title">
+      <header class="page-head">
+        <span class="page-eyebrow">Мои работы</span>
+        <h1 id="portfolio-title">Порт<span>фолио</span></h1>
+        <p>Frontend-проекты и live-постановки. Всё сделано с вниманием к деталям.</p>
+      </header>
+      <div class="tabs" id="filterBar" role="group" aria-label="Фильтр проектов">
+        <button class="btn-filter active" type="button" aria-pressed="true" data-filter="all">Все</button>
+        <button class="btn-filter" type="button" aria-pressed="false" data-filter="frontend">Frontend</button>
+        <button class="btn-filter" type="button" aria-pressed="false" data-filter="live">Live Production</button>
+      </div>
+      <p id="resultCount" class="page-eyebrow" aria-live="polite"></p>
+      <div class="portfolio-list" id="portfolioGrid" aria-busy="true">
+        <p class="portfolio-status">Загружаю проекты…</p>
+      </div>
+      <div class="portfolio-footer">
+        <a class="btn btn-secondary" href="../index.html#contact">Обсудить проект</a>
+      </div>
+      <p id="loadError" class="portfolio-status" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <a href="../index.html" class="logo">Maks Safonov</a>
+      <p>© <span id="year"></span> Maks Safonov</p>
+      <a href="https://t.me/maksafonov" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+  </footer>
+</body>
+</html>

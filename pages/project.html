@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050d0e">
+  <title>Проект — Maks Safonov</title>
+  <meta name="description" content="Проект из портфолио Maks Safonov: frontend-разработка и live production.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Проект — Maks Safonov">
+  <meta property="og:description" content="Описание проекта из портфолио Maks Safonov.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="module" src="../scripts/pages/project.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="header">
+    <nav class="navbar" id="mainNav" aria-label="Основная навигация">
+      <div class="container navbar-inner">
+        <a href="../index.html" class="logo">Maks Safonov</a>
+        <ul class="menu">
+          <li><a href="../index.html#services">Услуги</a></li>
+          <li><a href="./portfolio.html" aria-current="page">Портфолио</a></li>
+          <li><a href="../index.html#about">Обо мне</a></li>
+          <li><a href="../index.html#contact">Контакт</a></li>
+        </ul>
+        <div class="navbar-right">
+          <button class="btn-theme" id="themeBtn" type="button" aria-label="Переключить тему"><i class="ri-moon-line" id="themeIcon" aria-hidden="true"></i></button>
+          <a class="btn btn-secondary" href="./portfolio.html">Все проекты</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="content" id="main-content">
+    <article id="projectRoot" aria-live="polite" aria-busy="true">
+      <div class="container"><p class="portfolio-status">Загружаю проект…</p></div>
+    </article>
+    <section class="container project-error" id="projectError" hidden>
+      <h1>Проект не найден</h1>
+      <p>Возможно, проект снят с публикации или ссылка устарела.</p>
+      <a class="btn btn-secondary" href="./portfolio.html">Вернуться в портфолио</a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container"><a href="../index.html" class="logo">Maks Safonov</a><p>© <span id="year"></span> Maks Safonov</p></div>
+  </footer>
+</body>
+</html>

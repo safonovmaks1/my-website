@@ -55,8 +55,7 @@ function renderProject(project) {
     external.style.marginTop = "1.5rem";
     content.append(external);
   }
-  background.append(content);
-  hero.append(background);
+  hero.append(background, content);
 
   const details = element("section", "container project-details");
   const description = element("div", "project-description");

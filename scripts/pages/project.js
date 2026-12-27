@@ -36,8 +36,8 @@ function renderProject(project) {
   document.querySelector('meta[property="og:description"]').content =
     (project.subtitle || project.description || "Проект из портфолио Maks Safonov.").slice(0, 300);
 
-  const hero = element("section", `proj-head ${safeThemes.has(project.visual_theme) ? project.visual_theme : "pb-1"}`);
-  const background = element("div", "proj-bg");
+  const hero = element("section", "proj-head");
+  const background = element("div", `proj-bg ${safeThemes.has(project.visual_theme) ? project.visual_theme : "pb-1"}`);
   background.setAttribute("aria-hidden", "true");
   background.append(element("div", "pf-grid"));
   const content = element("div", "container proj-cnt");

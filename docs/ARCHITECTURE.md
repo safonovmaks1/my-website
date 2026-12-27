@@ -42,4 +42,8 @@ The intended deployment target is Vercel because it supports the static frontend
 
 ## Current migration boundary
 
-The existing design and content are preserved. CSS and JavaScript have been extracted from `index.html` into `styles/_legacy.scss` and `scripts/main.js`; the browser now uses the server API for authentication and project CRUD. The old single-document SPA navigation remains and will be split into independent HTML pages in the next stage. The API is not deployable until Neon, Upstash, and Vercel environment variables are configured.
+The existing visual design and content are preserved. The homepage remains at `index.html`; the portfolio catalog is `pages/portfolio.html`; project details use `pages/project.html?slug=<slug>`; and administration is `pages/admin.html`. Page-specific browser code lives in `scripts/pages/`, while shared legacy styles remain in `styles/_legacy.scss`. Portfolio and project pages read published content from `GET /api/projects` and `GET /api/projects/:slug`. Admin uses the protected `/api/admin/*` endpoints.
+
+The project detail page currently renders content and updates metadata in the browser after fetching the API. This is not equivalent to server-rendered or pre-generated project HTML; per-project SEO for crawlers that do not execute JavaScript remains an outstanding task. The SCSS has started moving into page partials, but the legacy stylesheet has not yet been decomposed fully. The homepage still contains legacy SPA code for its internal overlays and should be simplified in a later pass.
+
+The API is not deployable until Neon, Upstash, and Vercel environment variables are configured. Existing browser-local project data migration has not yet been implemented; do not switch production traffic before resolving that migration.

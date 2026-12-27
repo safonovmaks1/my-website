@@ -1,25 +1,9 @@
+import { initTheme } from "../modules/theme.js";
+import { initScrollNavigation, setCurrentYear } from "../modules/navigation.js";
+
 const root = document.querySelector("#projectRoot");
 const errorPanel = document.querySelector("#projectError");
-const themeButton = document.querySelector("#themeBtn");
-const themeIcon = document.querySelector("#themeIcon");
 const safeThemes = new Set(["pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-6"]);
-
-function setTheme(theme) {
-  const value = theme === "light" ? "light" : "dark";
-  document.documentElement.dataset.theme = value;
-  themeIcon.className = value === "dark" ? "ri-moon-line" : "ri-sun-line";
-}
-const savedTheme = (() => { try { return localStorage.getItem("ms_theme"); } catch { return null; } })();
-setTheme(savedTheme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
-themeButton.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(next);
-  try { localStorage.setItem("ms_theme", next); } catch {}
-});
-
-const nav = document.querySelector("#mainNav");
-window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 40), { passive: true });
-document.querySelector("#year").textContent = String(new Date().getFullYear());
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -71,11 +55,14 @@ function renderProject(project) {
 async function init() {
   const slug = new URLSearchParams(window.location.search).get("slug") || "";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    root.hidden = true; errorPanel.hidden = false; return;
+    root.hidden = true;
+    errorPanel.hidden = false;
+    return;
   }
   try {
     const response = await fetch(`/api/projects/${encodeURIComponent(slug)}`, {
-      headers: { Accept: "application/json" }, credentials: "same-origin",
+      headers: { Accept: "application/json" },
+      credentials: "same-origin",
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !payload.project) throw new Error("Project unavailable");
@@ -85,4 +72,8 @@ async function init() {
     errorPanel.hidden = false;
   }
 }
+
+initTheme();
+initScrollNavigation();
+setCurrentYear();
 init();
